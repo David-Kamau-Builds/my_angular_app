@@ -1,6 +1,21 @@
-# FirstProject
+# Google-Inspired Landing Page (FirstProject)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+This project is a responsive, feature-rich recreation of the Google homepage, built using **Angular**. It demonstrates modern web development practices, including CSS variables for theming, responsive Flexbox layouts, and interactive JavaScript functionality.
+
+## Features
+
+*   **Authentic UI**: Replicates Google's design using `Roboto` font, Material Icons, and precise spacing.
+*   **Dark Mode**: Fully functional toggle that switches CSS variables for a dark theme.
+*   **Interactive Search**:
+    *   Redirects queries to the real Google Search.
+    *   **"I'm Feeling Lucky"** button redirects to Google Doodles.
+    *   **Voice Search**: Implements `webkitSpeechRecognition` to simulate voice input.
+    *   **Autocomplete**: Simulates search suggestions as you type.
+*   **Dynamic Content**:
+    *   **Location**: Automatically detects and displays the user's country using the `ipapi.co` API.
+    *   **Avatar**: Dynamically generates the user's initial.
+*   **Apps Menu**: A custom dropdown menu linking to various Google services.
+*   **Accessibility**: Includes keyboard navigation support and ARIA labels.
 
 ## Development server
 

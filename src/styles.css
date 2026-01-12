@@ -1,3 +1,273 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #202124;
+  --header-link-color: rgba(0,0,0,0.87);
+  --footer-bg: #f2f2f2;
+  --footer-text: #70757a;
+  --icon-color: #5f6368;
+  --btn-bg: #f8f9fa;
+  --btn-border: #f8f9fa;
+  --btn-text: #3c4043;
+  --btn-hover-border: #dadce0;
+  --search-bg: #ffffff;
+  --search-border: #dfe1e5;
+  --search-shadow: rgba(32,33,36,.28);
+  --dropdown-bg: #ffffff;
+  --dropdown-hover: #e8f0fe;
+}
+body.dark-mode {
+  --bg-color: #202124;
+  --text-color: #e8eaed;
+  --header-link-color: #e8eaed;
+  --footer-bg: #171717;
+  --footer-text: #9aa0a6;
+  --icon-color: #9aa0a6;
+  --btn-bg: #303134;
+  --btn-border: #303134;
+  --btn-text: #e8eaed;
+  --btn-hover-border: #5f6368;
+  --search-bg: #303134;
+  --search-border: #5f6368;
+  --search-shadow: rgba(0,0,0,.5);
+  --dropdown-bg: #303134;
+  --dropdown-hover: #3c4043;
+}
+body {
+  margin: 0;
+  font-family: 'Roboto', arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 15px;
+  font-size: 13px;
+}
+header a {
+  text-decoration: none;
+  color: var(--header-link-color);
+  margin: 0 10px;
+}
+header a:hover { text-decoration: underline; }
+.icon-btn {
+  color: var(--icon-color);
+  cursor: pointer;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+.avatar {
+  background-color: #ef6c00;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10px;
+  font-size: 16px;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -60px;
+}
+.logo {
+  font-size: 80px;
+  font-weight: 500;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+}
+.c-blue { color: #4285F4; }
+.c-red { color: #EA4335; }
+.c-yellow { color: #FBBC05; }
+.c-green { color: #34A853; }
 
-@import "tailwindcss";
+.search-form {
+  width: 100%;
+  max-width: 584px;
+  position: relative; /* For autocomplete positioning */
+}
+.search-bar {
+  background-color: var(--search-bg);
+  border: 1px solid var(--search-border);
+  border-radius: 24px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  margin: 0 auto;
+  z-index: 10; /* Above autocomplete */
+}
+.search-icon {
+  color: #9aa0a6;
+  padding-right: 5px;
+}
+.search-bar:hover, .search-bar:focus-within {
+  box-shadow: 0 1px 6px var(--search-shadow);
+  border-color: transparent;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  margin-left: 10px;
+  background-color: transparent;
+  color: var(--text-color);
+}
+.search-icons-right {
+  display: flex;
+  align-items: center;
+}
+.buttons {
+  margin-top: 30px;
+  text-align: center;
+}
+.btn {
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 4px;
+  color: var(--btn-text);
+  font-size: 14px;
+  margin: 11px 4px;
+  padding: 0 16px;
+  line-height: 27px;
+  height: 36px;
+  cursor: pointer;
+}
+.btn:hover {
+  box-shadow: 0 1px 1px rgba(0,0,0,.1);
+  border: 1px solid var(--btn-hover-border);
+  color: var(--text-color);
+}
+
+.languages {
+  margin-top: 25px;
+  font-size: 13px;
+}
+.languages a {
+  color: #1a0dab;
+  text-decoration: none;
+  margin-left: 5px;
+}
+.languages a:hover { text-decoration: underline; }
+
+footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: 14px;
+  width: 100%;
+}
+.footer-country {
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--icon-color); /* slightly darker for separation */
+}
+.footer-links {
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.link-group a {
+  color: var(--footer-text);
+  text-decoration: none;
+  margin-right: 27px;
+}
+.link-group a:hover { text-decoration: underline; }
+
+app-root { display: none; }
+
+/* Apps Dropdown Menu */
+.apps-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 280px;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--search-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px var(--search-shadow);
+  padding: 15px;
+  display: none; /* Hidden by default */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  z-index: 100;
+}
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-color);
+}
+.app-item:hover {
+  background-color: var(--dropdown-hover);
+}
+.app-item .material-icons {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.app-item p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Autocomplete Suggestions */
+.suggestions-box {
+  position: absolute;
+  top: 40px; /* Overlaps bottom of search bar slightly */
+  left: 0;
+  right: 0;
+  background: var(--search-bg);
+  border: 1px solid var(--search-border);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 4px 6px var(--search-shadow);
+  list-style: none;
+  padding: 10px 0 20px 0;
+  margin: 0 auto;
+  width: 100%; /* Matches search form width */
+  z-index: 5;
+  display: none;
+}
+.suggestion-item {
+  padding: 8px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.suggestion-item:hover {
+  background-color: var(--dropdown-hover);
+}
+.suggestion-icon {
+  color: #9aa0a6;
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .footer-links { justify-content: center; text-align: center; }
+  .link-group { margin-bottom: 10px; width: 100%; text-align: center; }
+  .link-group a { display: inline-block; margin: 5px 10px; }
+  .logo { font-size: 50px; }
+  .search-form { width: 90%; }
+  header { padding: 10px; }
+}

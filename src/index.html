@@ -6,8 +6,255 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header>
+    <a href="https://mail.google.com">Gmail</a>
+    <a href="https://www.google.com/imghp">Images</a>
+    <span id="googleAppsBtn" class="material-icons icon-btn" tabindex="0" data-tooltip="Google apps">apps</span>
+    <div class="avatar" id="userAvatar"></div>
+  </header>
+
+  <!-- Apps Dropdown Menu -->
+  <div id="appsDropdown" class="apps-dropdown">
+    <a href="https://myaccount.google.com/" class="app-item">
+      <span class="material-icons" style="color:#4285f4">account_circle</span>
+      <p>Account</p>
+    </a>
+    <a href="https://www.google.com/" class="app-item">
+      <span class="material-icons" style="color:#4285f4">search</span>
+      <p>Search</p>
+    </a>
+    <a href="https://maps.google.com/" class="app-item">
+      <span class="material-icons" style="color:#34A853">map</span>
+      <p>Maps</p>
+    </a>
+    <a href="https://www.youtube.com/" class="app-item">
+      <span class="material-icons" style="color:#EA4335">play_circle_filled</span>
+      <p>YouTube</p>
+    </a>
+    <a href="https://play.google.com/" class="app-item">
+      <span class="material-icons" style="color:#4285f4">shop</span>
+      <p>Play</p>
+    </a>
+    <a href="https://news.google.com/" class="app-item">
+      <span class="material-icons" style="color:#EA4335">article</span>
+      <p>News</p>
+    </a>
+    <a href="https://mail.google.com/" class="app-item">
+      <span class="material-icons" style="color:#EA4335">mail</span>
+      <p>Gmail</p>
+    </a>
+    <a href="https://meet.google.com/" class="app-item">
+      <span class="material-icons" style="color:#34A853">videocam</span>
+      <p>Meet</p>
+    </a>
+    <a href="https://drive.google.com/" class="app-item">
+      <span class="material-icons" style="color:#FBBC05">add_to_drive</span>
+      <p>Drive</p>
+    </a>
+  </div>
+
+  <main>
+    <div class="logo" role="heading" aria-level="1" aria-label="First Project">
+      <span class="c-blue" aria-hidden="true">F</span>
+      <span class="c-red" aria-hidden="true">i</span>
+      <span class="c-yellow" aria-hidden="true">r</span>
+      <span class="c-blue" aria-hidden="true">s</span>
+      <span class="c-green" aria-hidden="true">t</span>
+      <span class="c-red" aria-hidden="true">P</span>
+      <span class="c-blue" aria-hidden="true">r</span>
+      <span class="c-yellow" aria-hidden="true">o</span>
+      <span class="c-green" aria-hidden="true">j</span>
+      <span class="c-red" aria-hidden="true">e</span>
+      <span class="c-blue" aria-hidden="true">c</span>
+      <span class="c-green" aria-hidden="true">t</span>
+    </div>
+    <form class="search-form" action="https://www.google.com/search" method="GET">
+      <div class="search-bar">
+        <span class="material-icons search-icon">search</span>
+        <input type="text" name="q" id="searchInput" aria-label="Search" autocomplete="off">
+        <div class="search-icons-right">
+          <span class="material-icons icon-btn" id="micBtn" data-tooltip="Search by voice">mic</span>
+          <span class="material-icons icon-btn" data-tooltip="Search by image">camera_alt</span>
+        </div>
+      </div>
+      <ul id="suggestionsList" class="suggestions-box"></ul>
+      <div class="buttons">
+        <button type="submit" class="btn" name="btnK">Google Search</button>
+        <button type="button" class="btn" id="luckyBtn" name="btnI">I'm Feeling Lucky</button>
+      </div>
+      <div class="languages">
+        Google offered in: <a href="#">Kiswahili</a>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <div class="footer-country" id="footerCountry">Loading...</div>
+    <div class="footer-links">
+      <div class="link-group">
+        <a href="https://about.google/">About</a>
+        <a href="https://ads.google.com/">Advertising</a>
+        <a href="https://www.google.com/services/">Business</a>
+        <a href="https://google.com/search/howsearchworks/">How Search works</a>
+      </div>
+      <div class="link-group">
+        <a href="https://policies.google.com/privacy">Privacy</a>
+        <a href="https://policies.google.com/terms">Terms</a>
+        <a href="https://www.google.com/preferences">Settings</a>
+        <a href="#" id="darkModeToggle">Dark Mode</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Tooltip Element -->
+  <div id="customTooltip" style="position: absolute; background: rgba(0,0,0,0.8); color: white; padding: 5px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; display: none; z-index: 1000;"></div>
+
+  <script>
+    // 1. Dynamic Avatar Logic
+    const user = { name: "David Kamau" }; // Example user data
+    const avatarEl = document.getElementById('userAvatar');
+    if (avatarEl) {
+      avatarEl.textContent = user.name.charAt(0).toUpperCase();
+    }
+
+    // 2. Dynamic Country Logic
+    const countryEl = document.getElementById('footerCountry');
+    if (countryEl) {
+      fetch('https://ipapi.co/json/')
+        .then(response => response.json())
+        .then(data => {
+          if (data.country_name) {
+            countryEl.textContent = data.country_name;
+          }
+        })
+        .catch(error => {
+          console.log('Could not fetch country, using fallback.');
+          countryEl.textContent = "Kenya";
+        });
+    }
+
+    // 3. Dropdown Menu Logic
+    document.addEventListener('click', function(event) {
+      var dropdown = document.getElementById("appsDropdown");
+      var btn = document.getElementById("googleAppsBtn");
+
+      if (btn && btn.contains(event.target)) {
+        // Toggle menu
+        dropdown.style.display = (dropdown.style.display === "grid") ? "none" : "grid";
+      } else if (dropdown && !dropdown.contains(event.target)) {
+        // Close if clicking outside
+        dropdown.style.display = "none";
+      }
+    });
+
+    // 4. Dark Mode Logic
+    const toggleBtn = document.getElementById('darkModeToggle');
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    });
+
+    // 5. Autocomplete Logic
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsList = document.getElementById('suggestionsList');
+    const dummyData = [
+      "google maps", "google translate", "google drive", "google docs",
+      "angular tutorial", "angular components", "javascript es6",
+      "web development", "how to code", "weather today"
+    ];
+
+    searchInput.addEventListener('input', function() {
+      const val = this.value.toLowerCase();
+      suggestionsList.innerHTML = '';
+      if (!val) {
+        suggestionsList.style.display = 'none';
+        return;
+      }
+      
+      const filtered = dummyData.filter(item => item.startsWith(val));
+      if (filtered.length > 0) {
+        filtered.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'suggestion-item';
+          li.innerHTML = `<span class="material-icons suggestion-icon">search</span> ${item}`;
+          li.addEventListener('click', () => {
+            searchInput.value = item;
+            suggestionsList.style.display = 'none';
+            // Optionally submit form here
+          });
+          suggestionsList.appendChild(li);
+        });
+        suggestionsList.style.display = 'block';
+      } else {
+        suggestionsList.style.display = 'none';
+      }
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !suggestionsList.contains(e.target)) {
+        suggestionsList.style.display = 'none';
+      }
+    });
+
+    // 6. Voice Search Logic (Web Speech API)
+    const micBtn = document.getElementById('micBtn');
+    if ('webkitSpeechRecognition' in window) {
+      const recognition = new webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      micBtn.addEventListener('click', () => {
+        micBtn.style.color = '#EA4335'; // Red to indicate listening
+        recognition.start();
+      });
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        searchInput.value = transcript;
+        micBtn.style.color = ''; // Reset color
+        // Trigger autocomplete or submit
+      };
+
+      recognition.onerror = () => { micBtn.style.color = ''; };
+      recognition.onend = () => { micBtn.style.color = ''; };
+    }
+
+    // 7. "I'm Feeling Lucky" Logic
+    document.getElementById('luckyBtn').addEventListener('click', () => {
+      window.location.href = "https://www.google.com/doodles";
+    });
+
+    // 8. Accessibility (Keyboard support for Apps Menu)
+    const appsBtn = document.getElementById('googleAppsBtn');
+    appsBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        appsBtn.click();
+      }
+    });
+
+    // 9. Custom Tooltips
+    const tooltip = document.getElementById('customTooltip');
+    document.querySelectorAll('[data-tooltip]').forEach(el => {
+      el.addEventListener('mouseenter', (e) => {
+        tooltip.textContent = el.getAttribute('data-tooltip');
+        tooltip.style.display = 'block';
+        tooltip.style.left = e.pageX + 'px';
+        tooltip.style.top = (e.pageY + 20) + 'px';
+      });
+      el.addEventListener('mouseleave', () => {
+        tooltip.style.display = 'none';
+      });
+    });
+  </script>
   <app-root></app-root>
 </body>
 </html>
